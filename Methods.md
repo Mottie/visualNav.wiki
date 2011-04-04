@@ -1,3 +1,6 @@
+Wiki Pages: [Home](https://github.com/Mottie/visualNav/wiki) | [Setup](https://github.com/Mottie/visualNav/wiki/Setup) | [Options](https://github.com/Mottie/visualNav/wiki/Options) | [Methods](https://github.com/Mottie/visualNav/wiki/Methods) | 
+[Log](https://github.com/Mottie/visualNav/wiki/Log)
+
 ##Methods
 
 * Targets for this method can be either an ID ("#") or class ("."). The string must start with either of these before it will work.
