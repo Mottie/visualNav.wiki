@@ -1,3 +1,6 @@
+Wiki Pages: [Home](https://github.com/Mottie/visualNav/wiki) | [Setup](https://github.com/Mottie/visualNav/wiki/Setup) | [Options](https://github.com/Mottie/visualNav/wiki/Options) | [Methods](https://github.com/Mottie/visualNav/wiki/Methods) | 
+[Log](https://github.com/Mottie/visualNav/wiki/Log)
+
 ##Options
 
 ### Plugin function options
