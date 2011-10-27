@@ -3,15 +3,14 @@ Wiki Pages: [Home](https://github.com/Mottie/visualNav/wiki) | [Setup](https://g
 
 ##Visual Navigation (visualNav) jQuery Plugin
 
-This plugin allows you to set up an automatically updating menu that highlights the in view content blocks and "current" block, or the block most in view. Originally it was made to only work with vertical layout pages, but it currently works with both horizontal and vertical layouts and a mix of the two (see the [second demo page][1]).
+This plugin allows you to set up an automatically updating menu that highlights the in view content blocks and "current" block, or the block most in view. Originally it was made to only work with vertical layout pages, but it currently works with both horizontal and vertical layouts and a mix of the two (see the [second demo page](http://mottie.github.com/visualNav/index2.html)).
 
-###See the original [vertical layout demo][2] or the [combined horizontal and vertical layout demo][1]
+###See the original [vertical layout demo](http://mottie.github.com/visualNav/index.html) or the [combined horizontal and vertical layout demo](http://mottie.github.com/visualNav/index2.html).
 
-###Documentation moved to the [Wiki pages][3].
+###Documentation moved to the [Wiki pages](https://github.com/Mottie/visualNav/wiki/Setup).
 
-###For more details, see [my blog][4] entry or view [the demo][1] source.
+###For more details, see [my blog](http://wowmotty.blogspot.com/2010/07/visual-navigation.html) entry or view [the demo](http://mottie.github.com/visualNav/index.html) source.
 
-  [1]: http://mottie.github.com/visualNav/index2.html
-  [2]: http://mottie.github.com/visualNav/index.html
-  [3]: https://github.com/Mottie/visualNav/wiki/Setup
-  [4]: http://wowmotty.blogspot.com/2010/07/visual-navigation.html
+###More Demos
+* [Playground](http://jsfiddle.net/Mottie/r9hnz/) - please feel free to test or try out the plugin options here.
+* [Horizontal page](http://jsfiddle.net/Mottie/r9hnz/15/) - depending on your screen width, you will have to adjust the body width in the css.
