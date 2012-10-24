@@ -1,31 +1,37 @@
 Wiki Pages: [Home](https://github.com/Mottie/visualNav/wiki) | [Setup](https://github.com/Mottie/visualNav/wiki/Setup) | [Options](https://github.com/Mottie/visualNav/wiki/Options) | [Methods](https://github.com/Mottie/visualNav/wiki/Methods) | 
 [Log](https://github.com/Mottie/visualNav/wiki/Log)
 
-##Default setup
+Sections: <a href="#default">Default</a> | <a href="#alternate">Alternate</a> | <a href="#bootstrap">Bootstrap</a>
 
-###CSS (minimal setup)
+<a name="default"></a>
+## Default setup
+
+### CSS (minimal setup; updated in v2.3)
 
 ```css
 /* side menu with visualNav */
-#sidemenu { position: fixed; top: 50px; left: 20px; background: #444; width: 120px; }
-#sidemenu ul { list-style-type: none; margin: 0; padding: 0; }
-#sidemenu li { margin: 5px; padding: 5px; width: 100px; text-align: center; border: transparent 1px solid; }
+#sidemenu             { text-align: center; position: fixed; top: 20px; left: 20px; background: #444; width: 120px; z-index: 10; padding: 1px 1px 5px 1px; }
+#sidemenu ul          { list-style-type: none; margin: 0; padding: 0; }
+#sidemenu li          { margin: 5px; padding: 5px; width: 100px; text-align: center; border: transparent 1px solid; }
 #sidemenu li.selected { background: #555; }
 #sidemenu li.inView   { border-color: #111; }
-#sidemenu a { text-decoration: none; color: #bbbbff; }
-#sidemenu a:hover { color: #fff; }
+#sidemenu a           { text-decoration: none; color: #bbbbff; }
+#sidemenu a:hover     { color: #fff; }
 
-/* main content */
-.content { 
+/* main content header & wrapper */
+.content {
   min-width: 500px;
+  margin: 10px 75px 10px 175px;
+  padding: 10px;
+}
+.inner-content {
   background: #363636;
   border: #555 1px solid;
-  margin: 10px 75px 50px 175px;
-  padding: 10px;
+  padding: 10px 20px;
 }
 ```
 
-###HTML
+### HTML (updated in v2.3)
 
 ```html
 <!-- visualNav default menu -->
@@ -41,39 +47,46 @@ Wiki Pages: [Home](https://github.com/Mottie/visualNav/wiki) | [Setup](https://g
 <div>
 
   <div id="home" class="content">
-    <h2>Home</h2>
-    Home Content Here...
-    <!-- optional links -->
-    Go to: <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href="#contact" class="visualNav">Contact</a> 
+    <div class="inner-content">
+      <h2>Home</h2>
+      Home Content Here...
+      <!-- optional links -->
+      Go to: <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href="#contact" class="visualNav">Contact</a> 
+    </div>
   </div>
 
   <div id="work" class="content">
-    <h2>Work</h2>
-    Work Content Here...
-    <!-- optional links -->
-    Go to: <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href="#contact" class="visualNav">Contact</a> 
+    <div class="inner-content">
+      <h2>Work</h2>
+      Work Content Here...
+      <!-- optional links -->
+      Go to: <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href="#contact" class="visualNav">Contact</a> 
+    </div>
   </div>
 
   <div id="contact" class="content">
-    <h2>Contact</h2>
-    Contact Info Here...
-    <!-- optional links -->
-    Go to: <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href="#contact" class="visualNav">Contact</a> 
+    <div class="inner-content">
+      <h2>Contact</h2>
+      Contact Info Here...
+      <!-- optional links -->
+      Go to: <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href="#contact" class="visualNav">Contact</a> 
+    </div>
   </div>
 
 </div>
 ```
 
-###Script (default settings shown)
+### Script (all default settings shown)
 
 ```javascript
 $(function(){
   $('#sidemenu').visualNav({
     link              : 'a',         // add a link class, as necessary (e.g. 'a.menu')
     targetAttr        : 'href',      // added in case you have link = "div" and attribute something like
-    selectedAppliedTo : 'li',        // to only apply to the link, use the same value as is in the link option
+    selectedAppliedTo : 'li',        // where to add the selected class name; to only apply to the link, use the same value as is in the link option
     contentClass      : 'content',   // content class to get height of the section
     contentLinks      : 'visualNav', // class name of links inside the content that act like the visualNav menu (smooth scroll)
+    externalLinks     : 'external',  // class name of links that link to external content.
     useHash           : true,        // if true, the location hash will be updated
 
     // Classes added to items
@@ -85,37 +98,56 @@ $(function(){
     fitContent        : false,       // If true, the contentClass width will be adjusted to fit the browser window (for horizontal pages).
 
     // Animation
-    animationTime     : 1200                 // time in milliseconds
-    easing            : [ 'swing', 'swing' ] // horizontal, vertical easing; it might be best to leave one axis as swing [ 'swing', 'easeInCirc' ]
-    });
+    animationTime     : 1200,                 // time in milliseconds
+    easing            : [ 'swing', 'swing' ], // horizontal, vertical easing; it might be best to leave one axis as swing [ 'swing', 'easeInCirc' ]
+
+    // Callbacks
+    // visNav is visualNavigation object (see the methods page)
+    // $selected is a jQuery object of the currently selected content (class name from "contentClass")
+    beforeAnimation   : function(visNav, $selected){ }, // Callback executed before the animation begins moving to the targetted element
+    complete          : function(visNav, $selected){ }  // Callback executed when the targetted element is in view and scrolling animation has completed
+
   });
+});
 ```
 
-##Alternate setup
+<a name="alternate"></a>
+## Alternate setup
 
 * This side menu uses divs with a title attribute. The value in this attribute can be used to target an Id or a class (which should be unique).
 * It is important to note, that this menu will NOT work with javascript disabled, whereas the default one will work.
 * Also take note that the links in the content target the class <code>&lt;a href=".contact" class="visualNav"&gt;Contact&lt;/a&gt;</code>. The browser location will not update and bookmarks attempting to target this block will not work.
 
-###CSS (minimal setup)
+### CSS (minimal setup)
 
 ```css
 /* side menu with visualNav */
-#menu { position: fixed; top: 50px; left: 20px; background: #444; width: 120px; }
-#menu div.link { margin: 5px; padding: 5px; width: 100px; text-align: center; }
+#menu              { position: fixed; top: 20px; left: 20px; background: #444; width: 120px; z-index: 10; padding: 1px 1px 5px 1px; }
+#menu div.link     { margin: 5px; padding: 5px; width: 100px; text-align: center; }
 #menu div.selected { background: #555; }
+#menu div:hover    { color: #fff; }
 
-/* main content */
-.content { min-width: 500px; background: #363636; border: #555 1px solid; margin: 10px 20px 50px 170px; padding: 10px; }
+/* main content header & wrapper */
+.content {
+  min-width: 500px;
+  margin: 10px 75px 10px 175px;
+  padding: 10px;
+}
+.inner-content {
+  background: #363636;
+  border: #555 1px solid;
+  padding: 10px 20px;
+}
 ```
 
-###HTML
+### HTML
 
 ```html
 <!-- visualNav menu using divs -->
 <div id="menu">
   <div class="link" title="#Home">Home</div>
   <div class="link" title="#work">Work</div>
+  <!-- using a class name here will not work if javascript is disabled -->
   <div class="link" title=".contact">Contact</div>
 </div>
 
@@ -123,30 +155,36 @@ $(function(){
 <div>
 
   <div id="home" class="content">
-    <h2>Home</h2>
-    Home Content Here...
-    <!-- optional links -->
-    Go to: <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href=".contact" class="visualNav">Contact</a> 
+    <div class="inner-content">
+      <h2>Home</h2>
+      Home Content Here...
+      <!-- optional links -->
+      Go to: <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href=".contact" class="visualNav">Contact</a> 
+    </div>
   </div>
 
   <div id="work" class="content">
-    <h2>Work</h2>
-    Work Content Here...
-    <!-- optional links -->
-    Go to: <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href=".contact" class="visualNav">Contact</a> 
+    <div class="inner-content">
+      <h2>Work</h2>
+      Work Content Here...
+      <!-- optional links -->
+      Go to: <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href=".contact" class="visualNav">Contact</a> 
+    </div>
   </div>
 
   <div class="contact content">
-    <h2>Contact</h2>
-    Contact Info Here...
-    <!-- optional links -->
-    Go to: <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href=".contact" class="visualNav">Contact</a> 
+    <div class="inner-content">
+      <h2>Contact</h2>
+      Contact Info Here...
+      <!-- optional links -->
+      Go to: <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href=".contact" class="visualNav">Contact</a> 
+    </div>
   </div>
 
 </div>
 ```
 
-###Script
+### Script
 
 ```javascript
 $(function(){
@@ -154,6 +192,107 @@ $(function(){
     link              : 'div.link', // Add a link class, as necessary
     targetAttr        : 'title',    // added in case you have link = "div" and attribute something like
     selectedAppliedTo : 'div.link'  // to only apply to the link, use the same value as is in the link option
+  });
+});
+```
+
+<a name="bootstrap"></a>
+## Bootstrap (HTML5) setup
+
+* This example using HTML5 tags.
+* It is important to note, that this layout will not work in older versions of IE unless a [HTML5shiv](https://github.com/afarkas/html5shiv) is included (as it is with [Modernizr](http://modernizr.com/)).
+* Bootstrap is actually set up not using HTML5, but this example combines them.
+* See the [bootstrap demo](http://mottie.github.com/visualNav/bootstrap.html).
+
+### CSS (minimal setup)
+
+```css
+/* main content header & wrapper */
+.content {
+  min-width: 500px;
+  margin: 10px 75px 10px 175px;
+  padding: 10px;
+}
+.inner-content {
+  background: #363636;
+  border: #555 1px solid;
+  padding: 10px 20px;
+}
+```
+
+### HTML
+
+```html
+<!-- Bootstrap menu with visualNav applied -->
+<nav class="navbar navbar-fixed-top navbar-inverse">
+  <div class="navbar-inner">
+    <ul class="nav">
+      <li class="active"><a href="#home">Home</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+
+      <li class="divider-vertical"></li>
+
+      <li><a class="external" href="index.html">Basic Demo</a></li>
+      <li><a class="external" href="index2.html">Horiz/Vert Demo</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- main contents -->
+<section>
+
+  <article id="home" class="content">
+    <div class="inner-content">
+      <header>
+        <h2>Home</h2>
+      </header>
+      Home Content Here...
+      <!-- optional links -->
+      <nav class="links">
+        <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href="#blog" class="visualNav">Blog</a>
+      </nav>
+    </div>
+  </article>
+
+  <article id="work" class="content">
+    <div class="inner-content">
+      <header>
+        <h2>Work</h2>
+      </header>
+      Work Content Here...
+      <!-- optional links -->
+      <nav class="links">
+        <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href="#blog" class="visualNav">Blog</a>
+      </nav>
+    </div>
+  </article>
+
+  <article id="contact" class="content">
+    <div class="inner-content">
+      <header>
+        <h2>Contact</h2>
+      </header>
+      Contact Content Here...
+      <!-- optional links -->
+      <nav class="links">
+        <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href="#blog" class="visualNav">Blog</a>
+      </nav>
+    </div>
+  </article>
+
+</section>
+```
+
+### Script
+
+```javascript
+$(function(){
+  $('.navbar').visualNav({
+    selectedClass : 'active'
   });
 });
 ```

@@ -1,7 +1,7 @@
 Wiki Pages: [Home](https://github.com/Mottie/visualNav/wiki) | [Setup](https://github.com/Mottie/visualNav/wiki/Setup) | [Options](https://github.com/Mottie/visualNav/wiki/Options) | [Methods](https://github.com/Mottie/visualNav/wiki/Methods) | 
 [Log](https://github.com/Mottie/visualNav/wiki/Log)
 
-##Options
+## Options
 
 ### Plugin function options
 
@@ -28,12 +28,16 @@ Wiki Pages: [Home](https://github.com/Mottie/visualNav/wiki) | [Setup](https://g
     * The plugin will find Links anywhere on the page with this class. These links will act like the menu and smooth scroll to the matching section.
     * Default value is 'visualNav'.
 
+* `externalLinks`
+    * Add this class to any external links that visualNav should ignore.
+    * Default value is `external`
+
 * `useHash`
     * If true, the hash of the currently displayed content block will be added to the page url (e.g. #home will be added to the url if the Home content block is currently displayed).
     * This only works when interacting with the menu or links tied to the menu. Manually scrolling the page will no update the hash.
     * Default value is 'true'.
 
-###Menu classes
+### Menu classes
 
 * `inViewClass`
     * This class is applied to the visualNav menu to all "in viewport" elements (margin adjusted, see `bottomMargin` below for details).
@@ -43,7 +47,7 @@ Wiki Pages: [Home](https://github.com/Mottie/visualNav/wiki) | [Setup](https://g
     * This class is applied to the visualNav menu to the current content.
     * Default value is 'selected'.
 
-###Appearance
+### Appearance
 
 * `bottomMargin`
 
@@ -60,7 +64,7 @@ Wiki Pages: [Home](https://github.com/Mottie/visualNav/wiki) | [Setup](https://g
     * To change the left and right margin, adjust the `contentClass` css  left and right margin (e.g. the demo ".content" css margin is set as follows: "margin: 10px 75px 50px 175px;")
     * Default value is 'false'.
 
-###Animation
+### Animation
 
 * `animationTime`
     * The animation time is the time in milliseconds that the menu will scroll to the selected section.
