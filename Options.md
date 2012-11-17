@@ -1,5 +1,4 @@
-Wiki Pages: [Home](https://github.com/Mottie/visualNav/wiki) | [Setup](https://github.com/Mottie/visualNav/wiki/Setup) | [Options](https://github.com/Mottie/visualNav/wiki/Options) | [Methods](https://github.com/Mottie/visualNav/wiki/Methods) | 
-[Log](https://github.com/Mottie/visualNav/wiki/Log)
+Wiki Pages: [[Home]] | [[Setup]] | [[Options]] | [[Methods]] | [[Callbacks]] | [[Log]]
 
 ## Options
 
@@ -41,11 +40,16 @@ Wiki Pages: [Home](https://github.com/Mottie/visualNav/wiki) | [Setup](https://g
 
 * `inViewClass`
     * This class is applied to the visualNav menu to all "in viewport" elements (margin adjusted, see `bottomMargin` below for details).
-    * Default value is 'inView'.
+    * Default value is `'inView'`.
 
 * `selectedClass`
     * This class is applied to the visualNav menu to the current content.
-    * Default value is 'selected'.
+    * Default value is `'selected'`.
+
+* `currentContent`
+    * This class is applied to the content block when it is currently selected in the menu.
+    * See this working in the [section stepper](http://mottie.github.com/visualNav/stepper.html) demo.
+    * Default value is `'current'`
 
 ### Appearance
 
@@ -68,10 +72,15 @@ Wiki Pages: [Home](https://github.com/Mottie/visualNav/wiki) | [Setup](https://g
 
 * `animationTime`
     * The animation time is the time in milliseconds that the menu will scroll to the selected section.
-    * Default value is 1200 (milliseconds).
+    * Default value is `1200` (milliseconds).
 
 * `easing`
     * You can set both the horizontal and vertical easing in this option (jQuery version 1.4+).
     * The first part of the array is applied to the horizontal movement and the second variable is applied to the vertical movement.
     * Include the easing plugin or jQuery UI if you plan to use anything other than 'swing' or 'linear'.
     * Default value is "[ 'swing', 'swing' ]".
+
+* `stopOnInteraction` (New in version 2.4)
+    * If the user presses any key or scrolls the mouse, the animation will cancel
+    * Set this option value to `false` to allow scrolling to continue, as is needed in the [section stepper](http://mottie.github.com/visualNav/stepper.html) demo.
+    * Default value is `true`.

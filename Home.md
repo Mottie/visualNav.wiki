@@ -1,14 +1,15 @@
-Wiki Pages: [Home](https://github.com/Mottie/visualNav/wiki) | [Setup](https://github.com/Mottie/visualNav/wiki/Setup) | [Options](https://github.com/Mottie/visualNav/wiki/Options) | [Methods](https://github.com/Mottie/visualNav/wiki/Methods) | 
-[Log](https://github.com/Mottie/visualNav/wiki/Log)
+Wiki Pages: [[Home]] | [[Setup]] | [[Options]] | [[Methods]] | [[Callbacks]] | [[Log]]
 
-##Visual Navigation (visualNav) jQuery Plugin
+## Visual Navigation (visualNav) jQuery Plugin
 
-This plugin allows you to set up an automatically updating menu that highlights the in view content blocks and "current" block, or the block most in view. Originally it was made to only work with vertical layout pages, but it currently works with both horizontal and vertical layouts and a mix of the two (see the [second demo page](http://mottie.github.com/visualNav/index2.html)).
+This plugin allows you to set up an automatically updating menu that highlights the in view content blocks and "current" block, or the block most in view. Originally it was made to only work with vertical layout pages, but it currently works with both horizontal and vertical layouts and a mix of the two (see the [second demo page](http://mottie.github.com/visualNav/horiz-vert.html)).
 
 ### Demos
 
 * [Vertical layout](http://mottie.github.com/visualNav/index.html).
-* [Horizontal &amp; vertical layout](http://mottie.github.com/visualNav/index2.html).
+* [Horizontal layout](http://mottie.github.com/visualNav/horizontal.html).
+* [Horizontal &amp; vertical layout](http://mottie.github.com/visualNav/horiz-vert.html).
+* [Section stepper](http://mottie.github.com/visualNav/stepper.html).
 * [Bootstrap](http://mottie.github.com/visualNav/bootstrap.html)
 
 ### More Demos

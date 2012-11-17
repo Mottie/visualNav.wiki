@@ -1,5 +1,4 @@
-Wiki Pages: [Home](https://github.com/Mottie/visualNav/wiki) | [Setup](https://github.com/Mottie/visualNav/wiki/Setup) | [Options](https://github.com/Mottie/visualNav/wiki/Options) | [Methods](https://github.com/Mottie/visualNav/wiki/Methods) | 
-[Log](https://github.com/Mottie/visualNav/wiki/Log)
+Wiki Pages: [[Home]] | [[Setup]] | [[Options]] | [[Methods]] | [[Callbacks]] | [[Log]]
 
 Sections: <a href="#default">Default</a> | <a href="#alternate">Alternate</a> | <a href="#bootstrap">Bootstrap</a>
 
@@ -13,10 +12,10 @@ Sections: <a href="#default">Default</a> | <a href="#alternate">Alternate</a> | 
 #sidemenu             { text-align: center; position: fixed; top: 20px; left: 20px; background: #444; width: 120px; z-index: 10; padding: 1px 1px 5px 1px; }
 #sidemenu ul          { list-style-type: none; margin: 0; padding: 0; }
 #sidemenu li          { margin: 5px; padding: 5px; width: 100px; text-align: center; border: transparent 1px solid; }
-#sidemenu li.selected { background: #555; }
-#sidemenu li.inView   { border-color: #111; }
 #sidemenu a           { text-decoration: none; color: #bbbbff; }
 #sidemenu a:hover     { color: #fff; }
+#sidemenu .selected   { background: #555; }
+#sidemenu .inView     { border-color: #111; }
 
 /* main content header & wrapper */
 .content {
@@ -50,8 +49,10 @@ Sections: <a href="#default">Default</a> | <a href="#alternate">Alternate</a> | 
     <div class="inner-content">
       <h2>Home</h2>
       Home Content Here...
-      <!-- optional links -->
-      Go to: <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href="#contact" class="visualNav">Contact</a> 
+      <!-- optional control links -->
+      <div class="visualNav">
+        Go to: <a href="#home">Home</a> | <a href="#work">Work</a> | <a href="#contact">Contact</a> 
+      </div>
     </div>
   </div>
 
@@ -59,8 +60,10 @@ Sections: <a href="#default">Default</a> | <a href="#alternate">Alternate</a> | 
     <div class="inner-content">
       <h2>Work</h2>
       Work Content Here...
-      <!-- optional links -->
-      Go to: <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href="#contact" class="visualNav">Contact</a> 
+      <!-- optional control links -->
+      <div class="visualNav">
+        Go to: <a href="#home">Home</a> | <a href="#work">Work</a> | <a href="#contact">Contact</a> 
+      </div>
     </div>
   </div>
 
@@ -68,8 +71,10 @@ Sections: <a href="#default">Default</a> | <a href="#alternate">Alternate</a> | 
     <div class="inner-content">
       <h2>Contact</h2>
       Contact Info Here...
-      <!-- optional links -->
-      Go to: <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href="#contact" class="visualNav">Contact</a> 
+      <!-- optional control links -->
+      <div class="visualNav">
+        Go to: <a href="#home">Home</a> | <a href="#work">Work</a> | <a href="#contact">Contact</a> 
+      </div>
     </div>
   </div>
 
@@ -92,6 +97,7 @@ $(function(){
     // Classes added to items
     inViewClass       : 'inView',    // css class added to items in the viewport
     selectedClass     : 'selected',  // css class applied to menu when a link is selected (highlighted)
+    currentContent    : 'current',   // css class applied to the content block when it is currently selected in the menu.
 
     // Appearance
     bottomMargin      : 100,         // margin from the end of the page where the last menu item is used (in case the target is short)
@@ -100,12 +106,15 @@ $(function(){
     // Animation
     animationTime     : 1200,                 // time in milliseconds
     easing            : [ 'swing', 'swing' ], // horizontal, vertical easing; it might be best to leave one axis as swing [ 'swing', 'easeInCirc' ]
+    stopOnInteraction : true,        // if the user presses any key or scrolls the mouse, the animation will cancel
 
     // Callbacks
-    // visNav is visualNavigation object (see the methods page)
+    // visNav is visualNavigation object (see the callbacks page)
     // $selected is a jQuery object of the currently selected content (class name from "contentClass")
+    initialized       : function(visNav, $selected){ }, // Callback executed when the visualNav plugin has finished initializing
     beforeAnimation   : function(visNav, $selected){ }, // Callback executed before the animation begins moving to the targetted element
-    complete          : function(visNav, $selected){ }  // Callback executed when the targetted element is in view and scrolling animation has completed
+    complete          : function(visNav, $selected){ }, // Callback executed when the targetted element is in view and scrolling animation has completed
+    changed           : function(visNav, $selected){ }  // Callback executed every time the current menu item changes
 
   });
 });
@@ -158,8 +167,10 @@ $(function(){
     <div class="inner-content">
       <h2>Home</h2>
       Home Content Here...
-      <!-- optional links -->
-      Go to: <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href=".contact" class="visualNav">Contact</a> 
+      <!-- optional control links -->
+      <div class="visualNav">
+        Go to: <a href="#home">Home</a> | <a href="#work">Work</a> | <a href="#contact">Contact</a> 
+      </div>
     </div>
   </div>
 
@@ -167,8 +178,10 @@ $(function(){
     <div class="inner-content">
       <h2>Work</h2>
       Work Content Here...
-      <!-- optional links -->
-      Go to: <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href=".contact" class="visualNav">Contact</a> 
+      <!-- optional control links -->
+      <div class="visualNav">
+        Go to: <a href="#home">Home</a> | <a href="#work">Work</a> | <a href="#contact">Contact</a> 
+      </div>
     </div>
   </div>
 
@@ -176,8 +189,10 @@ $(function(){
     <div class="inner-content">
       <h2>Contact</h2>
       Contact Info Here...
-      <!-- optional links -->
-      Go to: <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href=".contact" class="visualNav">Contact</a> 
+      <!-- optional control links -->
+      <div class="visualNav">
+        Go to: <a href="#home">Home</a> | <a href="#work">Work</a> | <a href="#contact">Contact</a> 
+      </div>
     </div>
   </div>
 
@@ -236,8 +251,8 @@ $(function(){
 
       <li class="divider-vertical"></li>
 
-      <li><a class="external" href="index.html">Basic Demo</a></li>
-      <li><a class="external" href="index2.html">Horiz/Vert Demo</a></li>
+      <li><a class="external" href="http://google.com">Google</a></li>
+
     </ul>
   </div>
 </nav>
@@ -251,9 +266,9 @@ $(function(){
         <h2>Home</h2>
       </header>
       Home Content Here...
-      <!-- optional links -->
-      <nav class="links">
-        <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href="#blog" class="visualNav">Blog</a>
+      <!-- optional control links -->
+      <nav class="visualNav">
+        <a href="#home">Home</a> | <a href="#work">Work</a> | <a href="#blog">Blog</a>
       </nav>
     </div>
   </article>
@@ -264,9 +279,9 @@ $(function(){
         <h2>Work</h2>
       </header>
       Work Content Here...
-      <!-- optional links -->
-      <nav class="links">
-        <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href="#blog" class="visualNav">Blog</a>
+      <!-- optional control links -->
+      <nav class="visualNav">
+        <a href="#home">Home</a> | <a href="#work">Work</a> | <a href="#blog">Blog</a>
       </nav>
     </div>
   </article>
@@ -277,9 +292,9 @@ $(function(){
         <h2>Contact</h2>
       </header>
       Contact Content Here...
-      <!-- optional links -->
-      <nav class="links">
-        <a href="#home" class="visualNav">Home</a> | <a href="#work" class="visualNav">Work</a> | <a href="#blog" class="visualNav">Blog</a>
+      <!-- optional control links -->
+      <nav class="visualNav">
+        <a href="#home">Home</a> | <a href="#work">Work</a> | <a href="#blog">Blog</a>
       </nav>
     </div>
   </article>
