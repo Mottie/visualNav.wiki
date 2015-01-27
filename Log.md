@@ -2,6 +2,11 @@ Wiki Pages: [[Home]] | [[Setup]] | [[Options]] | [[Methods]] | [[Callbacks]] | [
 
 ## Change Log
 
+### Version 2.4.2
+
+* Hash now updates while scrolling. Fixes [issue #7](https://github.com/Mottie/visualNav/issues/7).
+* Merged in a fix ([pull #9](https://github.com/Mottie/visualNav/pull/9)) for a selector that was not properly scoped. Thanks [jewlofthelotus](https://github.com/jewlofthelotus)!
+
 ### Version 2.4.1
 
 * Merged in optimization by [annavester](https://github.com/annavester). Thanks for contributing!
@@ -62,7 +67,7 @@ Wiki Pages: [[Home]] | [[Setup]] | [[Options]] | [[Methods]] | [[Callbacks]] | [
 
 * Updated the `contentLinks` and `externalLinks` options:
   * These options contain the class name that could only be applied to a link `<a>` to work properly
-  * Now any element with either of these class names can contain links  
+  * Now any element with either of these class names can contain links
 
 ### Version 2.3
 
