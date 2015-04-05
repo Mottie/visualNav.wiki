@@ -51,7 +51,7 @@ Sections: <a href="#default">Default</a> | <a href="#alternate">Alternate</a> | 
       Home Content Here...
       <!-- optional control links -->
       <div class="visualNav">
-        Go to: <a href="#home">Home</a> | <a href="#work">Work</a> | <a href="#contact">Contact</a> 
+        Go to: <a href="#home">Home</a> | <a href="#work">Work</a> | <a href="#contact">Contact</a>
       </div>
     </div>
   </div>
@@ -62,7 +62,7 @@ Sections: <a href="#default">Default</a> | <a href="#alternate">Alternate</a> | 
       Work Content Here...
       <!-- optional control links -->
       <div class="visualNav">
-        Go to: <a href="#home">Home</a> | <a href="#work">Work</a> | <a href="#contact">Contact</a> 
+        Go to: <a href="#home">Home</a> | <a href="#work">Work</a> | <a href="#contact">Contact</a>
       </div>
     </div>
   </div>
@@ -73,7 +73,7 @@ Sections: <a href="#default">Default</a> | <a href="#alternate">Alternate</a> | 
       Contact Info Here...
       <!-- optional control links -->
       <div class="visualNav">
-        Go to: <a href="#home">Home</a> | <a href="#work">Work</a> | <a href="#contact">Contact</a> 
+        Go to: <a href="#home">Home</a> | <a href="#work">Work</a> | <a href="#contact">Contact</a>
       </div>
     </div>
   </div>
@@ -102,11 +102,13 @@ $(function(){
     // Appearance
     bottomMargin      : 100,         // margin from the end of the page where the last menu item is used (in case the target is short)
     fitContent        : false,       // If true, the contentClass width will be adjusted to fit the browser window (for horizontal pages).
+    offsetTop         : 0,           // add a top offset value (pixels) or jQuery element (height is measured), of any top menu or gap.
+    scrollOnInit      : false,       // scroll to first item automatically on initialization
 
     // Animation
-    animationTime     : 1200,                 // time in milliseconds
-    easing            : [ 'swing', 'swing' ], // horizontal, vertical easing; it might be best to leave one axis as swing [ 'swing', 'easeInCirc' ]
+    animationTime     : 1200,        // page scrolling time in milliseconds or function( distance ) { return milliseconds; }
     stopOnInteraction : true,        // if the user presses any key or scrolls the mouse, the animation will cancel
+    easing            : [ 'swing', 'swing' ], // horizontal, vertical easing; it might be best to leave one axis as swing [ 'swing', 'easeInCirc' ]
 
     // Callbacks
     // visNav is visualNavigation object (see the callbacks page)
@@ -169,7 +171,7 @@ $(function(){
       Home Content Here...
       <!-- optional control links -->
       <div class="visualNav">
-        Go to: <a href="#home">Home</a> | <a href="#work">Work</a> | <a href="#contact">Contact</a> 
+        Go to: <a href="#home">Home</a> | <a href="#work">Work</a> | <a href="#contact">Contact</a>
       </div>
     </div>
   </div>
@@ -180,7 +182,7 @@ $(function(){
       Work Content Here...
       <!-- optional control links -->
       <div class="visualNav">
-        Go to: <a href="#home">Home</a> | <a href="#work">Work</a> | <a href="#contact">Contact</a> 
+        Go to: <a href="#home">Home</a> | <a href="#work">Work</a> | <a href="#contact">Contact</a>
       </div>
     </div>
   </div>
@@ -191,7 +193,7 @@ $(function(){
       Contact Info Here...
       <!-- optional control links -->
       <div class="visualNav">
-        Go to: <a href="#home">Home</a> | <a href="#work">Work</a> | <a href="#contact">Contact</a> 
+        Go to: <a href="#home">Home</a> | <a href="#work">Work</a> | <a href="#contact">Contact</a>
       </div>
     </div>
   </div>
