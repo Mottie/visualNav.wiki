@@ -2,6 +2,34 @@ Wiki Pages: [[Home]] | [[Setup]] | [[Options]] | [[Methods]] | [[Callbacks]] | [
 
 ## Change Log
 
+### Version 2.5.1
+
+* Preferentially use HTML5 History API. See [pull #11](https://github.com/Mottie/visualNav/pull/11). Thanks [daverodriguez](https://github.com/daverodriguez)!
+
+### Version 2.5.0
+
+* Add `offsetTop` option - adds a top offset value (pixels) or jQuery element (height is measured), of any top menu or gap.
+* Add `scrollOnInit` option - prevents initial scroll to top menu item when set to `false` (default value).
+* General code cleanup
+  * Remove some browser specific code.
+  * Add event namespacing.
+  * Only update hash if changed.
+* Anchors not inside of content blocks are now clickable
+  * Previously, any anchor link in the menu would update to show that the ID was in view, but it was not clickable.
+  * As before, any anchors within a defined content block (set by the `contentClass` option) will target the top of the content block.
+* Modified `animationTime` option to now accept a function
+  * The `animationTime` option still accepts a time in milliseconds.
+  * To set an `animationTime` based on the scroll distance, use any desired calculation method and return a time in milliseconds.
+  * For example, in this snippet, the distance is halfed and returned as an animation time in milliseconds:
+
+     ```js
+     animationTime: function( distance ) {
+       // distance in pixels; return time in milliseconds
+       // 1000 pixels => 500ms; 10000 pixels => 5000ms
+       return distance / 2;
+     }
+     ```
+
 ### Version 2.4.3
 
 * Only call `updateHash` if the `useHash` option is set. Fixes [issue #10](https://github.com/Mottie/visualNav/issues/10).
