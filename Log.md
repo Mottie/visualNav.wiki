@@ -2,6 +2,10 @@ Wiki Pages: [[Home]] | [[Setup]] | [[Options]] | [[Methods]] | [[Callbacks]] | [
 
 ## Change Log
 
+### Version 2.5.2
+
+* More specific check to fix oldIE bug. See [pull #13](https://github.com/Mottie/visualNav/pull/12). Thanks [daverodriguez](https://github.com/daverodriguez)!
+
 ### Version 2.5.1
 
 * Preferentially use HTML5 History API. See [pull #11](https://github.com/Mottie/visualNav/pull/11). Thanks [daverodriguez](https://github.com/daverodriguez)!
